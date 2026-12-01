@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO: page title and description show up in Google search results -->
+<title>The Reading Corner | Book Reviews, Recommendations & Favorite Books</title>
+<meta name="description" content="The Reading Corner is a cozy book blog with honest book reviews, genre-based book recommendations, and favorite reads in fantasy, dystopian, romance, mystery, and classic literature.">
+<meta name="keywords" content="book reviews, book recommendations, book blog, fantasy books, young adult books, classic literature, what to read next">
+<meta name="author" content="Ariba Shibli">
+
+<!-- Two elegant, old-fashioned fonts from Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   COLOR PALETTE (traditional / romantic)
+   Burgundy  #6b1f2a  - romance, passion, warmth (nav, buttons, footer)
+   Deep wine #4a1820  - headings
+   Blush     #f3e4dc  - soft, romantic section backgrounds
+   Cream     #fbf6ee  - main page background, like old paper
+   Gold      #b08d57  - elegant accents (dividers, hovers)
+   Brown     #4a3b36  - body text, softer than black
+   ========================================================= */
+
+/* =========================================================
+   1. GENERAL PAGE SETTINGS
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;   /* classic book-style font */
+  color: #4a3b36;                          /* warm brown text */
+  background-color: #fbf6ee;               /* cream, like old paper */
+  line-height: 1.6;
+}
+
+/* Headings use a serif font so the site feels more "bookish" */
+/* All headings use the same pretty italic font as the site title */
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #4a1820;
+}
+
+a {
+  color: #6b1f2a;
+}
+
+/* =========================================================
+   2. NAVIGATION BAR (my original .topnav, now sticky)
+   ========================================================= */
+.topnav {
+  overflow: hidden;
+  background-color: #6b1f2a;
+  position: sticky;   /* keeps the menu at the top while scrolling */
+  top: 0;
+  z-index: 10;
+}
+
+.topnav a {
+  float: left;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.topnav a:hover {
+  background-color: #f3e4dc;   /* blush on hover */
+  color: #6b1f2a;
+}
+
+/* =========================================================
+   3. HEADER (my original .header, now with a photo)
+   ========================================================= */
+.header {
+  /* Wine-colored layer on top of a romantic book photo so the title stays readable */
+  background-image: linear-gradient(rgba(74, 24, 32, 0.50), rgba(74, 24, 32, 0.50)),
+                    url("https://images.unsplash.com/photo-1573125716783-d05b57a86488?w=1600&q=80&fit=crop&auto=format");
+  background-size: cover;       /* photo fills the whole header */
+  background-position: center;
+  background-color: #6b1f2a;    /* shows if the photo can't load */
+  padding: 150px 30px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 64px;
+  font-style: italic;
+  margin: 0 0 25px 0;
+  color: white;
+}
+
+/* =========================================================
+   4. BUTTONS
+   ========================================================= */
+.button {
+  display: inline-block;
+  background-color: #6b1f2a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  text-decoration: none;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;     /* slanted to match the headings */
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.button:hover {
+  background-color: #b08d57;   /* dusty rose accent */
+}
+
+/* Lighter outline version of the button */
+.button-light {
+  background-color: transparent;
+  color: #6b1f2a;
+  border: 2px solid #6b1f2a;
+}
+
+.button-light:hover {
+  background-color: #6b1f2a;
+  color: white;
+}
+
+/* Buttons on the header photo: beige filled button and white outline button */
+.header .button {
+  background-color: #f3e4dc;
+  color: #6b1f2a;
+}
+
+.header .button:hover {
+  background-color: #b08d57;
+  color: white;
+}
+
+.header .button-light {
+  background-color: transparent;
+  color: white;
+  border-color: white;
+}
+
+.header .button-light:hover {
+  background-color: white;
+  color: #6b1f2a;
+}
+
+/* =========================================================
+   5. SECTIONS
+   ========================================================= */
+.section {
+  padding: 50px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 5px;
+}
+
+.section-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 35px auto;
+}
+
+/* Every other section gets a beige background for contrast */
+.beige {
+  background-color: #f3e4dc;
+}
+
+/* ---------------------------------------------------------
+   Photo backgrounds for the three main sections.
+   Same trick as the header: a see-through cream layer on top
+   of a romantic photo, so the picture shows softly and the
+   text is still easy to read.
+   --------------------------------------------------------- */
+.bg-reviews {
+  background-image: linear-gradient(rgba(251, 246, 238, 0.82), rgba(251, 246, 238, 0.82)),
+                    url("https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=1600&q=80&fit=crop&auto=format");
+}
+
+.bg-recommendations {
+  background-image: linear-gradient(rgba(243, 228, 220, 0.80), rgba(243, 228, 220, 0.80)),
+                    url("https://images.unsplash.com/photo-1516617442634-75371039cb3a?w=1600&q=80&fit=crop&auto=format");
+}
+
+.bg-favorites {
+  background-image: linear-gradient(rgba(251, 246, 238, 0.80), rgba(251, 246, 238, 0.80)),
+                    url("https://images.unsplash.com/photo-1494850229196-8a0ac281c5f0?w=1600&q=80&fit=crop&auto=format");
+}
+
+/* Settings shared by all three photo sections */
+.bg-reviews, .bg-recommendations, .bg-favorites {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;   /* photo stays still while the page scrolls */
+  background-color: #fbf6ee;      /* shows if a photo can't load */
+}
+
+/* Section intro text a little darker so it reads well on the photos */
+.section-intro {
+  color: #3b2a26;
+}
+
+/* Small gold flower ornament under section titles */
+.divider {
+  text-align: center;
+  color: #b08d57;
+  font-size: 26px;
+  margin: 0 auto 15px auto;
+}
+
+/* =========================================================
+   6. THREE COLUMNS ON HOME (my original .row and .column)
+   ========================================================= */
+.column {
+  float: left;
+  width: 33.33%;
+  padding: 15px;
+  text-align: center;
+}
+
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* White cards with gold accents: thin gold frame and a thicker gold top edge */
+.column-box {
+  background-color: white;
+  border: 1px solid #d9c3a0;
+  border-top: 5px solid #b08d57;
+  border-radius: 10px;
+  padding: 25px 20px;
+  min-height: 320px;       /* all three cards the same height */
+}
+
+.column-box:hover {
+  border-color: #b08d57;   /* frame turns fully gold on hover */
+}
+
+/* Small gold ornament at the top of each card */
+.card-ornament {
+  color: #b08d57;
+  font-size: 22px;
+}
+
+/* =========================================================
+   7. BOOK COVERS (same size everywhere = no stretching)
+   ========================================================= */
+.cover-box {
+  width: 140px;
+  height: 210px;
+  margin: 0 auto 15px auto;
+}
+
+.cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* fills the box without stretching the picture */
+  border-radius: 6px;
+  border: 1px solid #e2d3bf;
+}
+
+/* Fallback box: hidden unless the cover image fails to load */
+.cover-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  background-color: #6b1f2a;
+  color: white;
+  border-radius: 6px;
+  padding: 60px 10px 10px 10px;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+}
+
+/* =========================================================
+   8. FEATURED BOOKS ON HOME
+   ========================================================= */
+.featured {
+  text-align: center;
+}
+
+/* Each featured book is a white card that takes up almost a third of the row */
+.featured-book {
+  display: inline-block;
+  width: 29%;
+  margin: 10px 1.5%;
+  padding: 25px 15px;
+  vertical-align: top;
+  text-align: center;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #e6d5c3;
+}
+
+/* Bigger covers just for the featured books (same 2:3 book shape) */
+.featured-book .cover-box {
+  width: 220px;
+  height: 330px;
+  margin-bottom: 20px;
+}
+
+.featured-book .cover-fallback {
+  padding-top: 130px;
+  font-size: 20px;
+}
+
+.featured-book h3 {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.featured-book p {
+  margin: 0 0 15px 0;
+  font-size: 15px;
+}
+
+/* =========================================================
+   9. LATEST REVIEW BOX (my original .latest)
+   ========================================================= */
+.latest {
+  background-color: white;
+  border-left: 5px solid #b08d57;
+  border-radius: 8px;
+  padding: 25px 30px;
+  max-width: 750px;
+  margin: 30px auto 0 auto;
+  text-align: center;
+}
+
+/* =========================================================
+   10. BOOK REVIEW CARDS (blog-post style)
+   ========================================================= */
+.review-card {
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #e6d5c3;
+  padding: 25px;
+  margin: 0 auto 30px auto;
+  max-width: 900px;
+}
+
+/* Clears the floated cover so the card wraps around it */
+.review-card:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.review-card .cover-box {
+  float: left;
+  width: 160px;
+  height: 240px;
+  margin: 0 25px 10px 0;
+}
+
+.review-card h3 {
+  font-size: 26px;
+  margin: 0 0 5px 0;
+}
+
+.book-info {
+  font-size: 14px;
+  margin: 0 0 5px 0;
+}
+
+.stars {
+  color: #c9a227;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.label {
+  font-weight: bold;
+  color: #6b1f2a;
+}
+
+/* The hidden "more" part of a review or recommendation */
+.more-text {
+  display: none;
+  background-color: #fbf6ee;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-top: 15px;
+  clear: both;
+}
+
+/* =========================================================
+   11. RECOMMENDATION CARDS
+   ========================================================= */
+.genre-links {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.genre-title {
+  text-align: center;
+  font-size: 26px;
+  margin-top: 40px;
+}
+
+.rec-card {
+  float: left;
+  width: 48%;
+  margin: 1%;
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #e6d5c3;
+  padding: 20px;
+  min-height: 280px;
+}
+
+.rec-card .cover-box {
+  float: left;
+  width: 110px;
+  height: 165px;
+  margin: 0 15px 10px 0;
+}
+
+.rec-card h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  color: #4a1820;
+  margin: 0 0 3px 0;
+}
+
+.rec-card p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.genre-tag {
+  display: inline-block;
+  background-color: #f3e4dc;
+  color: #6b1f2a;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   12. FAVORITE BOOKS
+   ========================================================= */
+.favorites {
+  text-align: center;
+}
+
+.fav-card {
+  display: inline-block;
+  width: 260px;
+  vertical-align: top;
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #e6d5c3;
+  padding: 20px;
+  margin: 10px;
+  text-align: center;
+}
+
+.fav-card h3 {
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.fav-card p {
+  font-size: 14px;
+}
+
+/* =========================================================
+   13. ABOUT AND CONTACT
+   ========================================================= */
+.about-box {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.contact-box {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.back-to-top {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+/* =========================================================
+   14. FOOTER (my original .footer)
+   ========================================================= */
+.footer {
+  background-color: #6b1f2a;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.footer h3 {
+  color: white;
+  margin: 0 0 10px 0;
+}
+
+.footer a {
+  color: white;    /* moved here from my old inline style */
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer .copyright {
+  font-size: 13px;
+  margin-top: 15px;
+  color: #f3e4dc;
+}
+
+/* =========================================================
+   15. MOBILE LAYOUT (media query)
+   ========================================================= */
+@media only screen and (max-width: 620px) {
+  .column {
+    width: 100%;
+  }
+
+  .column-box {
+    height: auto;
+  }
+
+  /* Menu links stack in the middle instead of one long line */
+  .topnav {
+    text-align: center;
+  }
+
+  .topnav a {
+    float: none;
+    display: inline-block;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .header {
+    padding: 90px 20px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+  }
+
+  .section {
+    padding: 35px 5%;
+  }
+
+  /* Phones don't handle "fixed" backgrounds well, so let them scroll */
+  .bg-reviews, .bg-recommendations, .bg-favorites {
+    background-attachment: scroll;
+  }
+
+  .section-title {
+    font-size: 34px;
+  }
+
+  /* Featured books stack one per row on phones */
+  .featured-book {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  /* Review covers sit above the text instead of beside it */
+  .review-card .cover-box {
+    float: none;
+    margin: 0 auto 15px auto;
+  }
+
+  .rec-card {
+    width: 100%;
+    margin: 0 0 15px 0;
+  }
+}
+</style>
+
+<!-- =========================================================
+     JAVASCRIPT
+     (in the head so the functions are ready before the images load)
+     ========================================================= -->
+<script>
+// Shows or hides extra text (used by "Read Review" and "Read More" buttons).
+// moreId = the id of the hidden div, button = the button that was clicked.
+function toggleMore(moreId, button) {
+  var moreText = document.getElementById(moreId);
+
+  if (moreText.style.display === "block") {
+    // The text is showing, so hide it
+    moreText.style.display = "none";
+    // Put the original button label back
+    button.innerHTML = button.getAttribute("data-label");
+  } else {
+    // The text is hidden, so show it
+    // Remember the original label ("Read Review" or "Read More") the first time
+    if (!button.getAttribute("data-label")) {
+      button.setAttribute("data-label", button.innerHTML);
+    }
+    moreText.style.display = "block";
+    button.innerHTML = "Show Less";
+  }
+}
+
+// Runs when a book cover image can't load.
+// It hides the broken image and shows the title box instead.
+function showFallback(image) {
+  image.style.display = "none";
+  image.nextElementSibling.style.display = "block";
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVIGATION BAR
+     Each link points to a section id further down the page
+     ========================================================= -->
+<div class="topnav">
+  <a href="#home">Home</a>
+  <a href="#reviews">Book Reviews</a>
+  <a href="#recommendations">Recommendations</a>
+  <a href="#favorites">Favorite Books</a>
+  <a href="#about">About</a>
+</div>
+
+
+<!-- =========================================================
+     HOME
+     ========================================================= -->
+<header class="header" id="home">
+  <h1>The Reading Corner</h1>
+  <a href="#reviews" class="button">Read My Reviews</a>
+  <a href="#recommendations" class="button button-light">Find Your Next Read</a>
+</header>
+
+<!-- Three main sections (my original columns, now with links) -->
+<section class="section">
+  <div class="row">
+    <div class="column">
+      <div class="column-box">
+        <div class="card-ornament">❦</div>
+        <h2>Book Reviews</h2>
+        <p>Read my thoughts and opinions about books I have read, from haunting dystopias to epic fantasy.</p>
+        <a href="#reviews" class="button">Read Reviews</a>
+      </div>
+    </div>
+    <div class="column">
+      <div class="column-box">
+        <div class="card-ornament">❦</div>
+        <h2>Recommendations</h2>
+        <p>Discover books to read based on different genres and interests.</p>
+        <a href="#recommendations" class="button">Browse by Genre</a>
+      </div>
+    </div>
+    <div class="column">
+      <div class="column-box">
+        <div class="card-ornament">❦</div>
+        <h2>Favorite Books</h2>
+        <p>Explore the books that stayed with me long after the last page.</p>
+        <a href="#favorites" class="button">See My Favorites</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured books -->
+<section class="section beige featured">
+  <h2 class="section-title">Featured Books</h2>
+  <div class="divider">❦</div>
+  <p class="section-intro">The three books I've reviewed most recently. Click any one to jump to my full review.</p>
+
+  <div class="featured-book">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781546171461-L.jpg?default=false"
+           alt="Book cover of Sunrise on the Reaping by Suzanne Collins"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">Sunrise on the Reaping</div>
+    </div>
+    <h3>Sunrise on the Reaping</h3>
+    <p>Suzanne Collins</p>
+    <a href="#review-sunrise" class="button">Read My Review</a>
+  </div>
+
+  <div class="featured-book">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781250621801-L.jpg?default=false"
+           alt="Book cover of She Who Became the Sun by Shelley Parker-Chan"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">She Who Became the Sun</div>
+    </div>
+    <h3>She Who Became the Sun</h3>
+    <p>Shelley Parker-Chan</p>
+    <a href="#review-sun" class="button">Read My Review</a>
+  </div>
+
+  <div class="featured-book">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781984835215-L.jpg?default=false"
+           alt="Book cover of The Kinder Poison by Natalie Mae"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">The Kinder Poison</div>
+    </div>
+    <h3>The Kinder Poison</h3>
+    <p>Natalie Mae</p>
+    <a href="#review-kinder" class="button">Read My Review</a>
+  </div>
+
+  <!-- Latest review highlight (my original .latest box) -->
+  <div class="latest">
+    <h2>Latest Book Review</h2>
+    <p>
+      <strong>Sunrise on the Reaping</strong> takes us back to Panem for Haymitch's story,
+      and it's haunting, poetic, and heartbreaking. If you thought you knew him, think again.
+    </p>
+    <a href="#review-sunrise" class="button">Read the Full Review</a>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     BOOK REVIEWS
+     Each card has a hidden "more-text" div.
+     The Read Review button calls toggleMore() to show/hide it.
+     ========================================================= -->
+<section class="section bg-reviews" id="reviews">
+  <h2 class="section-title">Book Reviews</h2>
+  <div class="divider">❦</div>
+  <p class="section-intro">Honest, spoiler-light reviews. Click <strong>Read Review</strong> on any book to see my full thoughts.</p>
+
+  <!-- REVIEW 1 -->
+  <div class="review-card" id="review-sunrise">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781546171461-L.jpg?default=false"
+           alt="Book cover of Sunrise on the Reaping by Suzanne Collins"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">Sunrise on the Reaping</div>
+    </div>
+    <h3>Sunrise on the Reaping</h3>
+    <p class="book-info"><span class="label">Author:</span> Suzanne Collins</p>
+    <p class="book-info"><span class="label">Genre:</span> Dystopian / Young Adult</p>
+    <p class="stars">★★★★★</p>
+    <p><span class="label">Synopsis:</span> On the morning of his sixteenth birthday, Haymitch Abernathy just wants an
+      ordinary day with his family and his girlfriend, Lenore Dove. Instead, it's reaping day for the
+      50th Hunger Games, a Quarter Quell that sends twice as many tributes into the arena.</p>
+    <p><span class="label">My Review:</span> This is the backstory I didn't know I needed.
+      It's haunting, poetic, and it changed the way I see Haymitch.</p>
+    <button class="button" onclick="toggleMore('more-sunrise', this)">Read Review</button>
+
+    <div class="more-text" id="more-sunrise">
+      <p>Before this book, Haymitch was just Katniss's grumpy, sarcastic mentor. Sunrise on the Reaping
+        shows the boy he was before the Games broke him: clever, loyal, and stubborn. Knowing who he
+        becomes makes every chapter hurt a little more.</p>
+      <p>What stayed with me most is how poetic it feels. Lenore Dove's songs, and the nods to Edgar
+        Allan Poe, run through the whole story, so even the darkest moments carry a strange, sad beauty.</p>
+      <p>Collins also leans into propaganda: how the Capitol edits footage and rewrites what really
+        happened. After reading it, you look at the original trilogy, and at Haymitch, in a whole new light.</p>
+      <p><span class="label">Read it if:</span> you loved The Hunger Games and want the full story behind
+        its most complicated character. Keep tissues nearby.</p>
+    </div>
+  </div>
+
+  <!-- REVIEW 2 -->
+  <div class="review-card" id="review-sun">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781250621801-L.jpg?default=false"
+           alt="Book cover of She Who Became the Sun by Shelley Parker-Chan"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">She Who Became the Sun</div>
+    </div>
+    <h3>She Who Became the Sun</h3>
+    <p class="book-info"><span class="label">Author:</span> Shelley Parker-Chan</p>
+    <p class="book-info"><span class="label">Genre:</span> Historical Fantasy</p>
+    <p class="stars">★★★★★</p>
+    <p><span class="label">Synopsis:</span> In 1345, in famine-struck, Mongol-ruled China, a fortune teller
+      promises greatness to a boy named Zhu Chongba and tells his younger sister her fate is nothing.
+      When her brother dies, she takes his name and his destiny, and refuses to be nothing.</p>
+    <p><span class="label">My Review:</span> An amazing story about gender expectations and
+      patriarchal power, told through a girl who steals the future she was never allowed to have.</p>
+    <button class="button" onclick="toggleMore('more-sun', this)">Read Review</button>
+
+    <div class="more-text" id="more-sun">
+      <p>What I loved most is how the book questions gender expectations. Zhu can only have a future by
+        living as a man, and the story never lets you forget how unfair that is, or how fiercely she
+        fights to keep it.</p>
+      <p>It's also a sharp look at patriarchal power. Her rival, General Ouyang, is a eunuch who serves
+        the Mongol army. He is pushed out of the same system of manhood that Zhu is sneaking into, which
+        makes him the perfect mirror to her.</p>
+      <p>The book reimagines the rise of Zhu Yuanzhang, the real founder of the Ming Dynasty, so it feels
+        epic like history but personal like a character study. Zhu is ambitious and morally grey, and I
+        was rooting for her anyway.</p>
+      <p><span class="label">Read it if:</span> you like stories about ambition, identity, and breaking the
+        rules you were born into. It's dark and intense, so be ready for heavy moments.</p>
+    </div>
+  </div>
+
+  <!-- REVIEW 3 -->
+  <div class="review-card" id="review-kinder">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781984835215-L.jpg?default=false"
+           alt="Book cover of The Kinder Poison by Natalie Mae"
+           onerror="showFallback(this)">
+      <div class="cover-fallback">The Kinder Poison</div>
+    </div>
+    <h3>The Kinder Poison</h3>
+    <p class="book-info"><span class="label">Author:</span> Natalie Mae</p>
+    <p class="book-info"><span class="label">Genre:</span> Young Adult Fantasy</p>
+    <p class="stars">★★★★★</p>
+    <p><span class="label">Synopsis:</span> Zahru is a stable girl with a quiet gift: she can talk to animals.
+      She dreams of adventure, until she's chosen as the human sacrifice in the Crossing, a deadly race
+      across the desert where the royal heirs compete for the throne.</p>
+    <p><span class="label">My Review:</span> I related so much to the main character. Zahru isn't a
+      warrior or a chosen one. She's an ordinary girl who wants more, and that's why she feels real.</p>
+    <button class="button" onclick="toggleMore('more-kinder', this)">Read Review</button>
+
+    <div class="more-text" id="more-kinder">
+      <p>Zahru is the reason this book is one of my favorites. She's kind, funny, a little awkward, and
+        honestly scared a lot of the time, which is exactly why I connected with her.</p>
+      <p>What makes her brave isn't powerful magic. It's her kindness. Surrounded by a royal family full
+        of secrets and schemes, she keeps choosing compassion, even when it's risky.</p>
+      <p>The Crossing itself is exciting: desert dangers, ancient magic, and princes like Jet and Kasta
+        who you can never fully read. It's fast, funny, and full of tension.</p>
+      <p><span class="label">Read it if:</span> you want a fun fantasy with a heroine who feels like a real
+        person. Then keep going with <em>The Cruelest Mercy</em> and <em>The Sweetest Betrayal</em>.</p>
+    </div>
+  </div>
+
+  <p class="back-to-top"><a href="#home">Back to top ↑</a></p>
+</section>
+
+
+<!-- =========================================================
+     BOOK RECOMMENDATIONS
+     ========================================================= -->
+<section class="section bg-recommendations" id="recommendations">
+  <h2 class="section-title">Book Recommendations</h2>
+  <div class="divider">❦</div>
+  <p class="section-intro">Not sure what to read next? Pick a genre below and find your next read.
+    These are popular, well-loved picks in each genre.</p>
+
+  <!-- Quick links to each genre (plain anchor links) -->
+  <div class="genre-links">
+    <a href="#romance" class="button button-light">Romance</a>
+    <a href="#fantasy" class="button button-light">Fantasy</a>
+    <a href="#mystery" class="button button-light">Mystery &amp; Thriller</a>
+    <a href="#historical" class="button button-light">Historical Fiction</a>
+    <a href="#contemporary" class="button button-light">Contemporary Fiction</a>
+  </div>
+
+  <!-- ROMANCE -->
+  <h3 class="genre-title" id="romance">Romance</h3>
+  <div class="row">
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9781984806734-L.jpg?default=false"
+             alt="Book cover of Beach Read by Emily Henry" onerror="showFallback(this)">
+        <div class="cover-fallback">Beach Read</div>
+      </div>
+      <h4>Beach Read</h4>
+      <p>Emily Henry</p>
+      <span class="genre-tag">Romance</span>
+      <p>Two rival writers with writer's block spend a summer as neighbors and make a bet: each one
+        writes in the other's genre.</p>
+      <button class="button" onclick="toggleMore('why-beach', this)">Read More</button>
+      <div class="more-text" id="why-beach">
+        <p><span class="label">Why you might enjoy it:</span> Witty banter, a lake-house summer setting,
+          and a love story with real emotional depth.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780062439598-L.jpg?default=false"
+             alt="Book cover of The Hating Game by Sally Thorne" onerror="showFallback(this)">
+        <div class="cover-fallback">The Hating Game</div>
+      </div>
+      <h4>The Hating Game</h4>
+      <p>Sally Thorne</p>
+      <span class="genre-tag">Romance</span>
+      <p>Two executive assistants who can't stand each other end up competing for the same promotion.</p>
+      <button class="button" onclick="toggleMore('why-hating', this)">Read More</button>
+      <div class="more-text" id="why-hating">
+        <p><span class="label">Why you might enjoy it:</span> It's a classic enemies-to-lovers story:
+          funny, playful, and impossible to put down.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FANTASY -->
+  <h3 class="genre-title" id="fantasy">Fantasy</h3>
+  <div class="row">
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9781627792127-L.jpg?default=false"
+             alt="Book cover of Six of Crows by Leigh Bardugo" onerror="showFallback(this)">
+        <div class="cover-fallback">Six of Crows</div>
+      </div>
+      <h4>Six of Crows</h4>
+      <p>Leigh Bardugo</p>
+      <span class="genre-tag">Fantasy</span>
+      <p>A criminal prodigy named Kaz Brekker gathers a crew of six outcasts to pull off an impossible heist.</p>
+      <button class="button" onclick="toggleMore('why-crows', this)">Read More</button>
+      <div class="more-text" id="why-crows">
+        <p><span class="label">Why you might enjoy it:</span> Clever plot twists, found family, and
+          characters you'll love even when they make terrible choices.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780385534635-L.jpg?default=false"
+             alt="Book cover of The Night Circus by Erin Morgenstern" onerror="showFallback(this)">
+        <div class="cover-fallback">The Night Circus</div>
+      </div>
+      <h4>The Night Circus</h4>
+      <p>Erin Morgenstern</p>
+      <span class="genre-tag">Fantasy</span>
+      <p>A magical circus that opens only at night hides a secret competition between two young magicians.</p>
+      <button class="button" onclick="toggleMore('why-circus', this)">Read More</button>
+      <div class="more-text" id="why-circus">
+        <p><span class="label">Why you might enjoy it:</span> Dreamy, atmospheric writing that feels
+          like walking through a black-and-white fairy tale.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MYSTERY & THRILLER -->
+  <h3 class="genre-title" id="mystery">Mystery &amp; Thriller</h3>
+  <div class="row">
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg?default=false"
+             alt="Book cover of Gone Girl by Gillian Flynn" onerror="showFallback(this)">
+        <div class="cover-fallback">Gone Girl</div>
+      </div>
+      <h4>Gone Girl</h4>
+      <p>Gillian Flynn</p>
+      <span class="genre-tag">Thriller</span>
+      <p>On their fifth wedding anniversary, Amy Dunne disappears, and her husband Nick becomes the main suspect.</p>
+      <button class="button" onclick="toggleMore('why-gone', this)">Read More</button>
+      <div class="more-text" id="why-gone">
+        <p><span class="label">Why you might enjoy it:</span> Two unreliable narrators and a twist that
+          flips the whole story upside down.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg?default=false"
+             alt="Book cover of The Silent Patient by Alex Michaelides" onerror="showFallback(this)">
+        <div class="cover-fallback">The Silent Patient</div>
+      </div>
+      <h4>The Silent Patient</h4>
+      <p>Alex Michaelides</p>
+      <span class="genre-tag">Psychological Thriller</span>
+      <p>A famous painter shoots her husband and then never speaks again. A therapist is determined to find out why.</p>
+      <button class="button" onclick="toggleMore('why-silent', this)">Read More</button>
+      <div class="more-text" id="why-silent">
+        <p><span class="label">Why you might enjoy it:</span> Short chapters, constant suspense, and an
+          ending most readers never see coming.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORICAL FICTION -->
+  <h3 class="genre-title" id="historical">Historical Fiction</h3>
+  <div class="row">
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg?default=false"
+             alt="Book cover of The Book Thief by Markus Zusak" onerror="showFallback(this)">
+        <div class="cover-fallback">The Book Thief</div>
+      </div>
+      <h4>The Book Thief</h4>
+      <p>Markus Zusak</p>
+      <span class="genre-tag">Historical Fiction</span>
+      <p>In Nazi Germany, a young girl named Liesel steals books and shares them with the people around her.
+        The story is narrated by Death.</p>
+      <button class="button" onclick="toggleMore('why-thief', this)">Read More</button>
+      <div class="more-text" id="why-thief">
+        <p><span class="label">Why you might enjoy it:</span> A moving story about the power of words,
+          told in a voice unlike any other book.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780312577223-L.jpg?default=false"
+             alt="Book cover of The Nightingale by Kristin Hannah" onerror="showFallback(this)">
+        <div class="cover-fallback">The Nightingale</div>
+      </div>
+      <h4>The Nightingale</h4>
+      <p>Kristin Hannah</p>
+      <span class="genre-tag">Historical Fiction</span>
+      <p>Two very different sisters each find their own way to survive and resist in Nazi-occupied France.</p>
+      <button class="button" onclick="toggleMore('why-nightingale', this)">Read More</button>
+      <div class="more-text" id="why-nightingale">
+        <p><span class="label">Why you might enjoy it:</span> An emotional story about sisterhood and
+          the quiet courage of women in wartime.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEMPORARY FICTION -->
+  <h3 class="genre-title" id="contemporary">Contemporary Fiction</h3>
+  <div class="row">
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg?default=false"
+             alt="Book cover of The Midnight Library by Matt Haig" onerror="showFallback(this)">
+        <div class="cover-fallback">The Midnight Library</div>
+      </div>
+      <h4>The Midnight Library</h4>
+      <p>Matt Haig</p>
+      <span class="genre-tag">Contemporary Fiction</span>
+      <p>Between life and death, Nora Seed finds a library filled with books of every life she could have lived.</p>
+      <button class="button" onclick="toggleMore('why-midnight', this)">Read More</button>
+      <div class="more-text" id="why-midnight">
+        <p><span class="label">Why you might enjoy it:</span> A hopeful, thoughtful read about regret,
+          second chances, and what makes a life meaningful.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="cover-box">
+        <img src="https://covers.openlibrary.org/b/isbn/9781501161933-L.jpg?default=false"
+             alt="Book cover of The Seven Husbands of Evelyn Hugo by Taylor Jenkins Reid" onerror="showFallback(this)">
+        <div class="cover-fallback">The Seven Husbands of Evelyn Hugo</div>
+      </div>
+      <h4>The Seven Husbands of Evelyn Hugo</h4>
+      <p>Taylor Jenkins Reid</p>
+      <span class="genre-tag">Contemporary Fiction</span>
+      <p>An aging Hollywood icon finally tells the true story of her glamorous, scandalous life to an unknown journalist.</p>
+      <button class="button" onclick="toggleMore('why-evelyn', this)">Read More</button>
+      <div class="more-text" id="why-evelyn">
+        <p><span class="label">Why you might enjoy it:</span> Old Hollywood glamour, secrets, and a
+          heartbreaking love story at its center.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to action -->
+  <div style="text-align:center; margin-top:40px;">
+    <h3>Still looking for something to read?</h3>
+    <a href="#favorites" class="button">Explore More Books</a>
+  </div>
+
+  <p class="back-to-top"><a href="#home">Back to top ↑</a></p>
+</section>
+
+
+<!-- =========================================================
+     FAVORITE BOOKS
+     ========================================================= -->
+<section class="section favorites bg-favorites" id="favorites">
+  <h2 class="section-title">My Favorite Books</h2>
+  <div class="divider">❦</div>
+  <p class="section-intro">These are the books I come back to again and again: series I couldn't put down
+    and classics that never get old.</p>
+
+  <div class="fav-card">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9781984835215-L.jpg?default=false"
+           alt="Book cover of The Kinder Poison by Natalie Mae" onerror="showFallback(this)">
+      <div class="cover-fallback">The Kinder Poison</div>
+    </div>
+    <h3>The Kinder Poison Trilogy</h3>
+    <p><em>Natalie Mae</em></p>
+    <p>The Kinder Poison, The Cruelest Mercy, and The Sweetest Betrayal. I relate to Zahru more than
+      almost any other main character, and I love following her across all three books.</p>
+  </div>
+
+  <div class="fav-card">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9780439023528-L.jpg?default=false"
+           alt="Book cover of The Hunger Games by Suzanne Collins" onerror="showFallback(this)">
+      <div class="cover-fallback">The Hunger Games</div>
+    </div>
+    <h3>The Hunger Games Series</h3>
+    <p><em>Suzanne Collins</em></p>
+    <p>The whole series, prequels included. A gripping dystopia about survival, rebellion, and the
+      power of a single act of defiance.</p>
+  </div>
+
+  <div class="fav-card">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg?default=false"
+           alt="Book cover of Pride and Prejudice by Jane Austen" onerror="showFallback(this)">
+      <div class="cover-fallback">Pride and Prejudice</div>
+    </div>
+    <h3>Pride and Prejudice</h3>
+    <p><em>Jane Austen</em></p>
+    <p>Elizabeth Bennet and Mr. Darcy: the sharp, witty love story that started it all.</p>
+  </div>
+
+  <div class="fav-card">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9780141439570-L.jpg?default=false"
+           alt="Book cover of The Picture of Dorian Gray by Oscar Wilde" onerror="showFallback(this)">
+      <div class="cover-fallback">The Picture of Dorian Gray</div>
+    </div>
+    <h3>The Picture of Dorian Gray</h3>
+    <p><em>Oscar Wilde</em></p>
+    <p>A young man stays beautiful forever while his portrait shows every sin. Dark, elegant, and
+      endlessly quotable.</p>
+  </div>
+
+  <div class="fav-card">
+    <div class="cover-box">
+      <img src="https://covers.openlibrary.org/b/isbn/9780143106654-L.jpg?default=false"
+           alt="Book cover of Little Women by Louisa May Alcott" onerror="showFallback(this)">
+      <div class="cover-fallback">Little Women</div>
+    </div>
+    <h3>Little Women</h3>
+    <p><em>Louisa May Alcott</em></p>
+    <p>The four March sisters growing up together: a warm, timeless story about family, ambition, and love.</p>
+  </div>
+
+  <p class="back-to-top"><a href="#home">Back to top ↑</a></p>
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section class="section beige" id="about">
+  <h2 class="section-title">About The Reading Corner</h2>
+  <div class="divider">❦</div>
+  <div class="about-box">
+    <p>Hi, I'm <strong>Ariba</strong>! The Reading Corner is my cozy little space on the internet
+      for talking about books.</p>
+    <p><span class="label">Why I made it:</span> I created this blog as part of my ITSS 3390 course assignment.
+      I wanted to build something I actually care about, so
+      I built a home for all the stories that have stayed with me.</p>
+    <p><span class="label">What you can expect:</span> Honest, easy-to-read book reviews, recommendations
+      organized by genre, and a list of my all-time favorite books.</p>
+    <p><span class="label">Who it's for:</span> Anyone looking for their next read. Whether you have been reading for ages or just got into it,
+      you're welcome here.</p>
+  </div>
+</section>
+
+
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="footer">
+    <h3>The Reading Corner</h3>
+    <p>
+      <a href="#home">Home</a> |
+      <a href="#reviews">Book Reviews</a> |
+      <a href="#recommendations">Recommendations</a> |
+      <a href="#favorites">Favorite Books</a> |
+      <a href="#about">About</a>
+    </p>
+    <p class="copyright">© 2026 The Reading Corner by Ariba Shibli. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>
